@@ -41,7 +41,13 @@ Use os valores abaixo na tela de conexão:
 - Args: `run python -m mcp_viacep.server`
 - Working directory: `/home/subtilizer/viacep-mcp`
 
-Alternativa: use o arquivo pronto [docs/inspector-config.json](docs/inspector-config.json).
+Alternativa: use o arquivo pronto [docs/inspector-config.json](docs/inspector-config.json) (formato `mcpServers` compatível com Claude Desktop).
+
+> **Modo CLI (sem navegador)**: útil em WSL2 NAT ou terminais sem UI:
+>
+> ```bash
+> npx @modelcontextprotocol/inspector --cli --config docs/inspector-config.json --method tools/list
+> ```
 
 ## 4) Conectar e validar listagem de tools
 
@@ -175,6 +181,18 @@ Force o Inspector a escutar em todas as interfaces:
 ```bash
 npx @modelcontextprotocol/inspector --host 0.0.0.0
 ```
+
+Ou via variável de ambiente (ideal para padronizar em máquinas corporativas):
+
+```bash
+HOST=0.0.0.0 npx @modelcontextprotocol/inspector
+```
+
+| Variável | Padrão | Descrição |
+|----------|--------|-----------|
+| `HOST` | `localhost` | Bind address (servidor e client) |
+| `CLIENT_PORT` | `6274` | Porta da UI web |
+| `SERVER_PORT` | `6277` | Porta do proxy MCP |
 
 Depois acesse `http://localhost:<porta>` no navegador do Windows normalmente.
 

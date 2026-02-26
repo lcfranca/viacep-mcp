@@ -1,13 +1,16 @@
 {
-  "name": "mcp-viacep-local",
-  "transport": "stdio",
-  "command": "/home/subtilizer/.local/bin/uv",
-  "args": [
-    "run",
-    "python",
-    "-m",
-    "mcp_viacep.server"
-  ],
-  "cwd": "/home/subtilizer/viacep-mcp",
-  "env": {}
+  "mcpServers": {
+    "mcp-viacep-local": {
+      "transport": "stdio",
+      "command": "/home/subtilizer/.local/bin/uv",
+      "args": [
+        "run",
+        "python",
+        "-m",
+        "mcp_viacep.server"
+      ],
+      "cwd": "/home/subtilizer/viacep-mcp",
+      "env": {}
+    }
+  }
 }

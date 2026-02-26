@@ -23,6 +23,15 @@ npx @modelcontextprotocol/inspector
 
 O Inspector abre no navegador.
 
+> **WSL2 com rede NAT (ambientes corporativos)**:
+> Se o Inspector subir mas não abrir no navegador do Windows, use:
+>
+> ```bash
+> npx @modelcontextprotocol/inspector --host 0.0.0.0
+> ```
+>
+> Veja a seção [8) WSL2 NAT — Inspector inacessível no Windows](#8-wsl2-nat--inspector-inacessível-no-windows) para detalhes.
+
 ## 3) Configurar conexão (stdio)
 
 Use os valores abaixo na tela de conexão:
@@ -143,3 +152,38 @@ Esperado:
 - **Conectou, mas sem tools**: confirme que o servidor iniciou com `-m mcp_viacep.server`.
 - **Resposta vazia/erro de rede**: valide acesso externo para `https://viacep.com.br/ws/`.
 - **Quebra de protocolo**: não usar `print()` no servidor (stdout é do JSON-RPC).
+
+## 8) WSL2 NAT — Inspector inacessível no Windows
+
+Em ambientes corporativos onde a política exige WSL2 com rede em modo **NAT** (padrão), o MCP Inspector pode subir normalmente mas ficar inacessível no navegador do Windows.
+
+### Por que isso acontece?
+
+O WSL2 NAT possui **localhost forwarding** (`localhostForwarding=true` por padrão), que redireciona `localhost` do Windows para o WSL2. Porém, esse redirecionamento só funciona quando a aplicação faz bind em `0.0.0.0` (todas as interfaces).
+
+| Aplicação | Bind address | localhost forwarding | Acesso do Windows |
+|-----------|-------------|---------------------|-------------------|
+| Quarkus, Spring Boot, etc. | `0.0.0.0` | Funciona | `localhost:porta` OK |
+| MCP Inspector (padrão) | `127.0.0.1` | **Não funciona** | Inacessível |
+
+O Inspector por padrão faz bind em `127.0.0.1` (loopback interno do WSL2), que não é alcançável pelo mecanismo de forwarding.
+
+### Solução
+
+Force o Inspector a escutar em todas as interfaces:
+
+```bash
+npx @modelcontextprotocol/inspector --host 0.0.0.0
+```
+
+Depois acesse `http://localhost:<porta>` no navegador do Windows normalmente.
+
+### Alternativa: descobrir o IP do WSL2
+
+Se `--host 0.0.0.0` não resolver, descubra o IP interno do WSL2:
+
+```bash
+hostname -I
+```
+
+Use o IP retornado (ex.: `172.22.x.x:<porta>`) no navegador do Windows.
